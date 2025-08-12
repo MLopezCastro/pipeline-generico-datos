@@ -1,0 +1,5 @@
+pandas>=2.0
+Unidecode>=1.3
+PyYAML>=6.0
+# opcional para Parquet:
+# pyarrow>=15.0

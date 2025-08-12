@@ -1,0 +1,28 @@
+paths:
+  input: data/input/ventas_raw.csv
+  output: data/output/ventas_limpias.csv
+output:
+  format: csv          # csv | parquet
+logging:
+  level: INFO          # DEBUG|INFO|WARNING|ERROR
+  file: pipeline.log   # o dejalo vacío con: null
+steps:
+  clean_column_names: true
+  drop_nulls: true
+  remove_empty_names:
+    enabled: true
+    column: vendedor
+  coerce_numeric:
+    enabled: true
+    columns: [cantidad, precio_unitario]
+  filter_positive:
+    enabled: true
+    columns: [cantidad, precio_unitario]
+  normalize_strings:
+    enabled: true
+    columns: [producto]
+validations:
+  required_columns: [fecha, vendedor, producto, cantidad, precio_unitario]
+  non_negative: [cantidad, precio_unitario]
+  unique_subset: []
+  fail_fast: true
